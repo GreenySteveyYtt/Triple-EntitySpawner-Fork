@@ -12,6 +12,7 @@
 if getgenv().VynixuEntitySpawnerV2 then return getgenv().VynixuEntitySpawnerV2 end
 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/GreenySteveyYtt/Triple-Utilities-Fork/refs/heads/main/Functions.lua"))()
+print("TEST COMPLETE")
 
 -- \\ Services // --
 
