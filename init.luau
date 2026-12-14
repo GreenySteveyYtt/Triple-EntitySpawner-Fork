@@ -39,6 +39,7 @@ local CurrentRooms = workspace:WaitForChild("CurrentRooms") :: Folder
 
 if GameData:FindFirstChild("ModdedSeed") == nil then
 	ModdedSeed = Instance.new("IntValue")
+	ModdedSeed.Name = "ModdedSeed"
 	ModdedSeed.Parent = GameData
 	ModdedSeed.Value = GameData.GameSeedInitial.Value
 else
