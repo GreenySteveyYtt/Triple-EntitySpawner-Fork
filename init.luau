@@ -46,6 +46,7 @@ else
 	ModdedSeed = GameData.ModdedSeed
 	ModdedSeed.Value = GameData.GameSeedInitial.Value --this is for testing
 end
+print(ModdedSeed)
 
 local Assets = {
 	Repentance = LoadCustomInstance(ROOT.."/Assets/Repentance.rbxm"),
