@@ -78,7 +78,7 @@ local CONST = {
 		CONFIG = {
 			Entity = {
 				Name = "Template Entity",
-				Asset = "https://github.com/RegularVynixu/Utilities/raw/refs/heads/main/Doors/Entity%20Spawner/Assets/Entities/Rush.rbxm",
+				Asset = "https://github.com/GreenySteveyYtt/Triple-EntitySpawner-Fork/raw/refs/heads/main/Assets/Entities/Rush.rbxm",
 				HeightOffset = 0
 			},
 			Movement = {
@@ -1195,8 +1195,8 @@ Module.Run = function(self, entity: any, copyEntity: boolean)
     end)
 end
 
-if not getgenv()._internal_vynixu_entity_spawner then
-	getgenv()._internal_vynixu_entity_spawner = true
+if not getgenv()._internal_triple_entity_spawner then
+	getgenv()._internal_triple_entity_spawner = true
 
 	local function GetAmbient(room: Model): Color3
 		return
