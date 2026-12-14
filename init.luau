@@ -9,7 +9,7 @@
             |___/                                                   |___/         |_|
 ]]--
 
-if getgenv().VynixuEntitySpawnerV2 then return getgenv().VynixuEntitySpawnerV2 end
+if getgenv().TripleEntitySpawner then return getgenv().TripleEntitySpawner end
 
 loadstring(game:HttpGet("https://raw.githubusercontent.com/GreenySteveyYtt/Triple-Utilities-Fork/refs/heads/main/Functions.lua"))()
 print("TEST COMPLETE")
@@ -1240,5 +1240,5 @@ Module.Unload = function(self)
     end
 end
 
-getgenv().VynixuEntitySpawnerV2 = Module
+getgenv().TripleEntitySpawner = Module
 return Module
