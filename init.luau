@@ -23,7 +23,7 @@ local TweenService = game:GetService("TweenService")
 
 -- \\ Variables // --
 
-local ROOT = "https://github.com/RegularVynixu/DOORS-Entity-Spawner-V2/raw/main"
+local ROOT = "https://github.com/GreenySteveyYtt/Triple-EntitySpawner-Fork/raw/main"
 
 local LocalPlayer = Players.LocalPlayer
 local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
