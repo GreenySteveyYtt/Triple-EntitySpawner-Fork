@@ -251,9 +251,9 @@ local function FixRoomLights(room: Model)
     for _, v in next, stuff do
         if v:GetAttribute("Shattered") then
 			local r1 = random:NextInteger(-10, 10) / 50
-			getgenv().ModdedSeed += 1
+			getgenv().ModdedSeed += Random.new(getgenv().ModdedSeed):NextInteger(1, 500)
 			local r2 = random:NextInteger(5, 20) / 100
-			getgenv().ModdedSeed += 1
+			getgenv().ModdedSeed += Random.new(getgenv().ModdedSeed):NextInteger(1, 500)
 	
 			task.delay((roomEntrance.Position - v.PrimaryPart.Position).Magnitude / 150 + r1, function()
 				local neon = v:FindFirstChild("Neon", true)
@@ -1086,7 +1086,7 @@ Module.Run = function(self, entity: any, copyEntity: boolean)
             if config.Rebounding.Enabled then
                 local random = Random.new(getgenv().ModdedSeed)
                 local reboundsCount = random:NextInteger(config.Rebounding.Min, config.Rebounding.Max)
-                getgenv().ModdedSeed += 1
+                getgenv().ModdedSeed += Random.new(getgenv().ModdedSeed):NextInteger(1, 500)
                 for i = 1, reboundsCount do
                     task.wait(config.Rebounding.Delay)
                     model:SetAttribute("Damage", true)
@@ -1148,11 +1148,11 @@ Module.Run = function(self, entity: any, copyEntity: boolean)
                 if config.Movement.Reversed == false then
                     local random = Random.new(getgenv().ModdedSeed)
                     randomNode = roomNodes[random:NextInteger(1, #roomNodes - 1)]
-                    getgenv().ModdedSeed += 1
+                    getgenv().ModdedSeed += Random.new(getgenv().ModdedSeed):NextInteger(1, 500)
                 else
                     local random = Random.new(getgenv().ModdedSeed)
                     randomNode = roomNodes[random:NextInteger(2, #roomNodes)]
-                    getgenv().ModdedSeed += 1
+                    getgenv().ModdedSeed += Random.new(getgenv().ModdedSeed):NextInteger(1, 500)
                 end
                 if not randomNode then
                     warn(debug.traceback("Failed to obtain current room Blitz node."))
