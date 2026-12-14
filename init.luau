@@ -37,13 +37,6 @@ local GameStats = ReplicatedStorage:WaitForChild("GameStats") :: Folder
 local GameData = ReplicatedStorage:WaitForChild("GameData") :: Folder
 local CurrentRooms = workspace:WaitForChild("CurrentRooms") :: Folder
 
-if not getgenv().ModdedSeed then
-	getgenv().ModdedSeed = GameData.GameSeedInitial.Value
-else
-	getgenv().ModdedSeed = GameData.GameSeedInitial.Value --this is for testing
-end
-print(getgenv().ModdedSeed)
-
 local Assets = {
 	Repentance = LoadCustomInstance(ROOT.."/Assets/Repentance.rbxm"),
 	Earthquake = LoadCustomInstance(ROOT.."/Assets/Earthquake.rbxm")
