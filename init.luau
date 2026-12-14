@@ -34,7 +34,17 @@ local Camera = workspace.CurrentCamera
 
 local Remotes = ReplicatedStorage:WaitForChild("RemotesFolder") :: Folder
 local GameStats = ReplicatedStorage:WaitForChild("GameStats") :: Folder
+local GameData = ReplicatedStorage:WaitForChild("GameData") :: Folder
 local CurrentRooms = workspace:WaitForChild("CurrentRooms") :: Folder
+
+if GameData:FindFirstChild("ModdedSeed") == nil then
+	ModdedSeed = Instance.new("IntValue")
+	ModdedSeed.Parent = GameData
+	ModdedSeed.Value = GameData.GameSeedInitial.Value
+else
+	ModdedSeed = GameData.ModdedSeed
+	ModdedSeed.Value = GameData.GameSeedInitial.Value --this is for testing
+end
 
 local Assets = {
 	Repentance = LoadCustomInstance(ROOT.."/Assets/Repentance.rbxm"),
@@ -245,11 +255,12 @@ local function FixRoomLights(room: Model)
         end
     end
 
-    local random = Random.new(tick())
+    local random = Random.new(ModdedSeed.Value)
     for _, v in next, stuff do
         if v:GetAttribute("Shattered") then
 			local r1 = random:NextInteger(-10, 10) / 50
 			local r2 = random:NextInteger(5, 20) / 100
+			ModdedSeed.Value += 1
 	
 			task.delay((roomEntrance.Position - v.PrimaryPart.Position).Magnitude / 150 + r1, function()
 				local neon = v:FindFirstChild("Neon", true)
@@ -1080,7 +1091,9 @@ Module.Run = function(self, entity: any, copyEntity: boolean)
             
             -- Rebounding handling
             if config.Rebounding.Enabled then
-                local reboundsCount = math.random(config.Rebounding.Min, config.Rebounding.Max)
+                local random = Random.new(ModdedSeed.Value)
+                local reboundsCount = random:NextInteger(config.Rebounding.Min, config.Rebounding.Max)
+                ModdedSeed.Value += 1
                 for i = 1, reboundsCount do
                     task.wait(config.Rebounding.Delay)
                     model:SetAttribute("Damage", true)
@@ -1140,9 +1153,13 @@ Module.Run = function(self, entity: any, copyEntity: boolean)
 
                 local randomNode: BasePart? = nil;
                 if config.Movement.Reversed == false then
-                    randomNode = roomNodes[math.random(1, #roomNodes - 1)]
+                    local random = Random.new(ModdedSeed.Value)
+                    randomNode = roomNodes[random:NextInteger(1, #roomNodes - 1)]
+                    ModdedSeed.Value += 1
                 else
-                    randomNode = roomNodes[math.random(2, #roomNodes)]
+                    local random = Random.new(ModdedSeed.Value)
+                    randomNode = roomNodes[random:NextInteger(2, #roomNodes)]
+                    ModdedSeed.Value += 1
                 end
                 if not randomNode then
                     warn(debug.traceback("Failed to obtain current room Blitz node."))
