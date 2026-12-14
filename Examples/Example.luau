@@ -1,13 +1,13 @@
 ---====== Load spawner ======---
 
-local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/GreenySteveyYtt/Triple-EntitySpawner-Fork/refs/heads/main/init.luau"))()
 
 ---====== Create entity ======---
 
 local entity = Spawner:Create({
 	Entity = {
 		Name = "Template Entity",
-		Asset = "https://github.com/RegularVynixu/DOORS-Entity-Spawner-V2/raw/main/Assets/Entities/Rush.rbxm",
+		Asset = "https://github.com/GreenySteveyYtt/Triple-EntitySpawner-Fork/raw/refs/heads/main/Assets/Entities/Rush.rbxm",
 		HeightOffset = 0
 	},
 	Lights = {
